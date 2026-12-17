@@ -4,36 +4,65 @@
 // Learn more about theming and how to use it for your application's
 // custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
-
-html {
-  height: 100%;
-  @include mat.theme(
-    (
-      color: (
-        primary: mat.$azure-palette,
-        tertiary: mat.$blue-palette,
-      ),
-      typography: Roboto,
-      density: 0,
-    )
-  );
-}
-
 body {
-  // Default the application to a light color theme. This can be changed to
-  // `dark` to enable the dark color theme, or to `light dark` to defer to the
-  // user's system settings.
-  color-scheme: light;
-
-  // Set a default background, font and text colors for the application using
-  // Angular Material's system-level CSS variables. Learn more about these
-  // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
-  font: var(--mat-sys-body-medium);
-
-  // Reset the user agent margin.
-  margin: 0;
-  height: 100%;
+  background: #f3f5f9;
 }
-/* You can add global styles to this file, and also import other style files */
+
+.page {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 16px;
+
+  &.narrow {
+    max-width: 760px;
+  }
+}
+
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.option-search {
+  padding: 8px 12px;
+
+  input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+    border: 1px solid #c4c8d0;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+}
+
+.snack-edit {
+  @include mat.snack-bar-overrides((
+    container-color: #f9a825,
+    supporting-text-color: #1a1a1a,
+    button-color: #1a1a1a,
+  ));
+}
+
+.snack-delete {
+  @include mat.snack-bar-overrides((
+    container-color: #c62828,
+    supporting-text-color: #fff,
+    button-color: #fff,
+  ));
+}
+
+.snack-success {
+  @include mat.snack-bar-overrides((
+    container-color: #2e7d32,
+    supporting-text-color: #fff,
+    button-color: #fff,
+  ));
+}
