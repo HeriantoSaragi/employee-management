@@ -129,8 +129,18 @@ export class EmployeeList implements OnInit ,AfterViewInit{
   }
 
   onDeleteEmployee(username: string) {
-    this.notifierService.showNotification(`Deleting employee with username: ${username}`, 'delete');
-   }
+    const yakin = confirm(`Hapus data ${username}?`);
+    if (!yakin) {
+      return;
+    }
+
+    const deleted = this.employeeService.deleteEmployee(username);
+    if (!deleted) {
+      return;
+    }
+    this.dataSource.data = this.employeeService.getAllEmployees();
+    this.notifierService.showNotification(`Data ${username} berhasil dihapus`, 'delete');
+  }
   
 
   applyFilter() {

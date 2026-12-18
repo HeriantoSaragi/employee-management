@@ -31,4 +31,10 @@ export class EmployeeService {
         this.employees = this.employees.map((emp, i) => (i === index ? updated : emp));
         return true;
     }
+
+    deleteEmployee(username: string): boolean {
+        const before = this.employees.length;
+        this.employees = this.employees.filter((emp) => emp.username !== username);
+        return this.employees.length < before;
+    }
 }

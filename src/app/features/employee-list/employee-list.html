@@ -22,7 +22,8 @@
     </form>
 
     <div class="table-wrap mat-elevation-z2">
-        <table 
+      <div class="table-scroll">
+        <table
          mat-table
          matSort
         [dataSource]="dataSource"
@@ -60,6 +61,7 @@
           </td>
         </tr>
       </table>
+      </div>
 
       <mat-paginator
         [pageSize]="state.pageSize"
