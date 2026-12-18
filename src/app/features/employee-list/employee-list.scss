@@ -76,3 +76,23 @@ th.actions {
   text-align: center;
   color: #666;
 }
+.subtitle {
+  margin: 4px 0 0;
+  color: #6b7280;
+}
+
+.btn-add {
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 10px;
+  background: #1e3a8a;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+  transition: transform 0.15s, box-shadow 0.15s;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(30, 58, 138, 0.35);
+  }
+}
+

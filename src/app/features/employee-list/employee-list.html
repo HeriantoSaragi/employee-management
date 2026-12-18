@@ -1,8 +1,8 @@
 <div class="page">
   <div class="page-head">
     <h1>Employee List</h1>
-    <button class="btn btn-primary" (click)="onAddEmployee()">
-        <mat-icon>add</mat-icon>
+    <button mat-flat-button class="btn-add" (click)="onAddEmployee()">
+        <mat-icon>person_add</mat-icon>
         Add Employee
     </button>
   </div>
@@ -18,7 +18,7 @@
       <input matInput formControlName="email" placeholder="Search by email">
     </mat-form-field>
 
-    <button mat-stroked-button type="button" (click)="clearFilters()">Filter</button>
+    <button mat-stroked-button type="button" (click)="clearFilters()">Reset</button>
     </form>
 
     <div class="table-wrap mat-elevation-z2">
