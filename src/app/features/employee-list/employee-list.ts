@@ -78,7 +78,7 @@ export class EmployeeList implements OnInit ,AfterViewInit{
       const fullName = `${row.firstName} ${row.lastName}`.toLowerCase();
       const nameMatch = fullName.includes(name.toLowerCase());
       const emailMatch = row.email.toLowerCase().includes(email);
-      return nameMatch || emailMatch;
+      return nameMatch && emailMatch;
     };
     this.applyFilter();
 
@@ -124,8 +124,9 @@ export class EmployeeList implements OnInit ,AfterViewInit{
     this.router.navigate(['/employees', username]);
   }
   onEditEmployee(username: string) {
-    this.notifierService.showNotification(`Editing employee with username: ${username}`, 'edit');
-   }
+    this.notifierService.showNotification(`Edit data ${username}`, 'edit');
+    this.router.navigate(['/employees/edit', username]);
+  }
 
   onDeleteEmployee(username: string) {
     this.notifierService.showNotification(`Deleting employee with username: ${username}`, 'delete');

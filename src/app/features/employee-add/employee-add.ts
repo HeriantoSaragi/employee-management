@@ -1,49 +1,50 @@
-import { Component ,computed,inject,signal} from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule ,Validators} from '@angular/forms';
-import { Router,RouterLink } from '@angular/router';
+import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { MatIconModule} from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
 import { GROUPS, STATUSES } from '../../core/data/master.data';
 import { EmployeeService } from '../../core/services/employee.service';
 import { NotifierService } from '../../core/services/notifier.service';
 
-
-
-
 @Component({
   imports: [
     ReactiveFormsModule,
+    RouterLink,
     MatFormFieldModule,
     MatInputModule,
     MatButtonModule,
     MatSelectModule,
     MatDatepickerModule,
     MatIconModule,
-    RouterLink
   ],
   selector: 'app-employee-add',
   styleUrl: './employee-add.scss',
   templateUrl: './employee-add.html',
 })
-export class EmployeeAdd {
+export class EmployeeAdd implements OnInit {
   private employeeService = inject(EmployeeService);
   private notifierService = inject(NotifierService);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
   private fb = inject(FormBuilder);
 
   today = new Date();
   statuses = STATUSES;
-  groups = GROUPS;
+
+  // ada isinya jika halaman dibuka dari tombol Edit
+  editUsername = this.route.snapshot.paramMap.get('username');
+  isEdit = !!this.editUsername;
 
   groupKeyword = signal('');
   filteredGroups = computed(() => {
     const keyword = this.groupKeyword().trim().toLowerCase();
-    return GROUPS.filter((g)=> g.toLowerCase().includes(keyword));
+    return GROUPS.filter((g) => g.toLowerCase().includes(keyword));
   });
 
   form = this.fb.nonNullable.group({
@@ -67,6 +68,21 @@ export class EmployeeAdd {
     return this.form.controls;
   }
 
+  ngOnInit(): void {
+    if (!this.isEdit) {
+      return;
+    }
+
+    const employee = this.employeeService.findEmployeeByUsername(this.editUsername!);
+    if (!employee) {
+      this.router.navigate(['/employees']);
+      return;
+    }
+
+    this.form.patchValue(employee);
+    this.f.username.disable();
+  }
+
   resetGroupSearch() {
     this.groupKeyword.set('');
   }
@@ -78,22 +94,24 @@ export class EmployeeAdd {
     }
 
     const value = this.form.getRawValue();
-    const birthDate = value.birthDate as Date;
-
-    const saved = this.employeeService.addEmployee({
+    const employee = {
       ...value,
-      birthDate: birthDate,
+      birthDate: value.birthDate as Date,
       basicSalary: Number(value.basicSalary),
-    });
+    };
 
-    if (!saved) {
-      this.f.username.setErrors({ taken: true });
-      return;
+    if (this.isEdit) {
+      this.employeeService.updateEmployee(employee);
+      this.notifierService.showNotification(`Data ${employee.username} berhasil diubah`, 'edit');
+    } else {
+      const saved = this.employeeService.addEmployee(employee);
+      if (!saved) {
+        this.f.username.setErrors({ taken: true });
+        return;
+      }
+      this.notifierService.showNotification('Employee added successfully', 'success');
     }
 
-    this.notifierService.showNotification('Employee added successfully', 'success');
     this.router.navigate(['/employees']);
   }
-
-  
 }

@@ -23,4 +23,12 @@ export class EmployeeService {
         return true;
     }
 
+    updateEmployee(updated: Employee): boolean {
+        const index = this.employees.findIndex((emp) => emp.username === updated.username);
+        if (index === -1) {
+            return false;
+        }
+        this.employees = this.employees.map((emp, i) => (i === index ? updated : emp));
+        return true;
+    }
 }

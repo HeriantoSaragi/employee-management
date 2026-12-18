@@ -1,13 +1,13 @@
 <div class="page narrow">
-  <div class="header">
-    <div class="header-icon">
-      <mat-icon>person_add</mat-icon>
+    <div class="header">
+        <div class="header-icon">
+        <mat-icon>{{ isEdit ? 'edit' : 'person_add' }}</mat-icon>
+        </div>
+        <div>
+        <h2>{{ isEdit ? 'Edit Karyawan' : 'Tambah Karyawan' }}</h2>
+        <p>{{ isEdit ? 'Ubah data lalu klik Save.' : 'Isi semua data di bawah ini.' }}</p>
+        </div>
     </div>
-    <div>
-      <h2>Tambah Karyawan</h2>
-      <p>Isi semua data di bawah ini.</p>
-    </div>
-  </div>
 
   <form class="card" [formGroup]="form" (ngSubmit)="saveEmployee()">
     <section>

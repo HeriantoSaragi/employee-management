@@ -21,11 +21,11 @@ export const routes: Routes = [
             {
                 path : ':username',
                 loadComponent : () => import('./features/employee-detail/employee-detail').then(m => m.EmployeeDetail)
-            }
-            // {
-            //     path : 'edit/:username',
-            //     loadComponent : () => import('./features/employee-edit/employee-edit').then(m => m.EmployeeEdit)
-            // }
+            },
+            {
+                path : 'edit/:username',
+                loadComponent : () => import('./features/employee-add/employee-add').then(m => m.EmployeeAdd)
+            },
         ]
     },
     {
