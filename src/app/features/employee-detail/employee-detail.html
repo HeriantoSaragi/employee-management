@@ -1,1 +1,33 @@
-<p>employee-detail works!</p>
+<div class="page narrow">
+  <h2>Detail Karyawan</h2>
+
+  @if (employee; as emp) {
+    <dl class="detail">
+      <dt>Username</dt>
+      <dd>{{ emp.username }}</dd>
+
+      <dt>Nama</dt>
+      <dd>{{ emp.firstName }} {{ emp.lastName }}</dd>
+
+      <dt>Email</dt>
+      <dd>{{ emp.email }}</dd>
+
+      <dt>Tanggal Lahir</dt>
+      <dd>{{ emp.birthDate | date: 'dd MMMM yyyy' }}</dd>
+
+      <dt>Gaji Pokok</dt>
+      <dd>{{ emp.basicSalary | rupiah }}</dd>
+
+      <dt>Status</dt>
+      <dd>{{ emp.status }}</dd>
+
+      <dt>Group</dt>
+      <dd>{{ emp.group }}</dd>
+
+      <dt>Description</dt>
+      <dd>{{ emp.description }}</dd>
+    </dl>
+
+    <button mat-flat-button routerLink="/employees">OK</button>
+  }
+</div>

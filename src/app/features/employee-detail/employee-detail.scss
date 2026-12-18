@@ -1,0 +1,29 @@
+.detail {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  row-gap: 12px;
+  background: #fff;
+  padding: 24px;
+  border-radius: 8px;
+  margin: 16px 0;
+
+  dt {
+    color: #5f6368;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 500;
+  }
+}
+
+@media (max-width: 600px) {
+  .detail {
+    grid-template-columns: 1fr;
+    row-gap: 4px;
+
+    dd {
+      margin-bottom: 12px;
+    }
+  }
+}
