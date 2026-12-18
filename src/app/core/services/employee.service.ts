@@ -9,18 +9,18 @@ export class EmployeeService {
     private employees: Employee[] = buildEmployees();
 
     getAllEmployees(): Employee[] {
-        return this.employees;
+        return [...this.employees];
     }
     findEmployeeByUsername(username: string): Employee | undefined {
         return this.employees.find(emp => emp.username === username);
     }
 
     addEmployee(employee: Employee): boolean {
-        if (!this.findEmployeeByUsername(employee.username)) {
-            this.employees.push(employee);
-            return true;
+        if (this.findEmployeeByUsername(employee.username)) {
+          return false; // Employee with the same username already exists
         }
-        return false;
+        this.employees = [...this.employees, employee];
+        return true;
     }
 
 }

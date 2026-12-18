@@ -24,7 +24,7 @@ export function buildEmployees(total = 100 ) : Employee[]{
             firstName,
             lastName,
             email : `${username}@testmail.com`,
-            birthDate : new Date(1980 + (i % 20), i % 12 , (i % 27) + 1).toISOString().split('T')[0],
+            birthDate : new Date(1980 + (i % 20), i % 12 , (i % 27) + 1),
             basicSalary: 5_000_000 + (i % 15) * 750_000,
             status,
             group,

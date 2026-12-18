@@ -1,1 +1,133 @@
-<p>employee-add works!</p>
+<div class="page narrow">
+  <div class="header">
+    <div class="header-icon">
+      <mat-icon>person_add</mat-icon>
+    </div>
+    <div>
+      <h2>Tambah Karyawan</h2>
+      <p>Isi semua data di bawah ini.</p>
+    </div>
+  </div>
+
+  <form class="card" [formGroup]="form" (ngSubmit)="saveEmployee()">
+    <section>
+      <h3><mat-icon>badge</mat-icon> Data Pribadi</h3>
+
+      <div class="grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Username</mat-label>
+          <mat-icon matPrefix>account_circle</mat-icon>
+          <input matInput formControlName="username" />
+          @if (f.username.hasError('required')) {
+            <mat-error>Username wajib diisi</mat-error>
+          } @else if (f.username.hasError('taken')) {
+            <mat-error>Username sudah dipakai</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <mat-icon matPrefix>mail</mat-icon>
+          <input matInput type="email" formControlName="email" />
+          @if (f.email.hasError('required')) {
+            <mat-error>Email wajib diisi</mat-error>
+          } @else if (f.email.hasError('email')) {
+            <mat-error>Format email tidak valid</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>First Name</mat-label>
+          <input matInput formControlName="firstName" />
+          <mat-error>First name wajib diisi</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Last Name</mat-label>
+          <input matInput formControlName="lastName" />
+          <mat-error>Last name wajib diisi</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Tanggal Lahir</mat-label>
+          <input matInput [matDatepicker]="picker" [max]="today" formControlName="birthDate" />
+          <mat-datepicker-toggle matIconSuffix [for]="picker" />
+          <mat-datepicker #picker />
+          @if (f.birthDate.hasError('required')) {
+            <mat-error>Tanggal lahir wajib diisi</mat-error>
+          } @else if (f.birthDate.hasError('matDatepickerMax')) {
+            <mat-error>Tidak boleh melebihi hari ini</mat-error>
+          } @else if (f.birthDate.hasError('matDatepickerParse')) {
+            <mat-error>Format tanggal tidak valid</mat-error>
+          }
+        </mat-form-field>
+      </div>
+    </section>
+
+    <section>
+      <h3><mat-icon>work</mat-icon> Data Pekerjaan</h3>
+
+      <div class="grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Gaji Pokok</mat-label>
+          <span matTextPrefix>Rp&nbsp;</span>
+          <input matInput type="number" min="0" formControlName="basicSalary" />
+          @if (f.basicSalary.hasError('required')) {
+            <mat-error>Gaji pokok wajib diisi</mat-error>
+          } @else if (f.basicSalary.hasError('pattern')) {
+            <mat-error>Gaji pokok harus berupa angka</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="status">
+            @for (s of statuses; track s) {
+              <mat-option [value]="s">{{ s }}</mat-option>
+            }
+          </mat-select>
+          <mat-error>Status wajib dipilih</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>Group</mat-label>
+          <mat-select formControlName="group" (openedChange)="resetGroupSearch()">
+            <div class="option-search">
+              <input
+                #search
+                type="text"
+                placeholder="Cari group..."
+                [value]="groupKeyword()"
+                (input)="groupKeyword.set(search.value)"
+                (keydown)="$event.stopPropagation()"
+              />
+            </div>
+            @for (g of filteredGroups(); track g) {
+              <mat-option [value]="g">{{ g }}</mat-option>
+            } @empty {
+              <mat-option disabled>Group tidak ditemukan</mat-option>
+            }
+          </mat-select>
+          <mat-error>Group wajib dipilih</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>Description</mat-label>
+          <textarea matInput rows="3" formControlName="description"></textarea>
+          <mat-error>Description wajib diisi</mat-error>
+        </mat-form-field>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button mat-stroked-button type="button" routerLink="/employees">
+        <mat-icon>arrow_back</mat-icon>
+        Cancel
+      </button>
+      <button mat-flat-button type="submit" [disabled]="formStatus() !== 'VALID'">
+        <mat-icon>save</mat-icon>
+        Save
+      </button>
+    </div>
+  </form>
+</div>

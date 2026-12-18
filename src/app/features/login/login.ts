@@ -7,6 +7,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
+import { NgIf } from '../../../../node_modules/@angular/common/types/_common_module-chunk';
 
 @Component({
   imports: [
@@ -15,8 +16,8 @@ import { MatCardModule } from '@angular/material/card';
     MatInputModule,
     MatButtonModule,
     MatIconModule,
-    MatCardModule
-  ],
+    MatCardModule,
+],
   selector: 'app-login',
   styleUrl: './login.scss',
   templateUrl: './login.html',

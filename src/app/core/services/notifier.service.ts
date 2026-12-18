@@ -11,7 +11,7 @@ export class NotifierService {
     showNotification(message: string, type: NotificationType): void {
         this.snackBar.open(message, 'Close', {
             duration: 3000,
-            panelClass: [`notification-${type}`],
+            panelClass: [`snack-${type}`],
             verticalPosition: 'top',
         });
     }
